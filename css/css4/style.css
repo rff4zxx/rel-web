@@ -179,6 +179,41 @@ button:disabled,
   color: var(--surface);
 }
 
+.site-nav {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background-color: var(--well);
+  border: 1px solid var(--border-strong);
+  gap: 2px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-link:hover:not([aria-current="page"]) {
+  color: var(--text);
+  background-color: rgba(18, 20, 23, 0.06);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: var(--text);
+  color: var(--surface);
+}
+
 /* Editorial intro band */
 .main-workspace {
   padding-top: 24px;

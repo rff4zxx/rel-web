@@ -1626,7 +1626,7 @@ const ContainerUtils = (() => {
     return globalThis.FastStart.prepare(bytes);
   }
   globalThis.HidzzMp4Patcher = {
-    version: "1.6.0",
+    version: "1.4.4",
     engine: "TikTok Enhancer by HIDZZ Method",
     processAndReport,
     patchWithReport: processAndReport,
