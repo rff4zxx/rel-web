@@ -431,3 +431,22 @@
     transition: none !important;
   }
 }
+
+/* Encoder disembunyikan */
+.meta-row[hidden] { display: none; }
+
+/* Additional Information: satu kolom di semua ukuran layar */
+.info-surface .meta-ledger { grid-template-columns: minmax(0, 1fr); }
+
+/* Teks berjalan untuk nilai yang melebihi kolom */
+.meta-ledger dd { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.meta-ledger dd.is-marquee { text-align: left; }
+.marquee-track { display: inline-flex; width: max-content; animation: marquee linear infinite; }
+.marquee-item { padding-right: 40px; }
+.meta-ledger dd.is-marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-item + .marquee-item { display: none; }
+  .meta-ledger dd.is-marquee { overflow-x: auto; }
+}

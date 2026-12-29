@@ -383,6 +383,52 @@
     els.statusText.textContent = t('statusReady');
   }
 
+  const NOTES_ID = [
+    ['FPS, codec, HDR, and method were read directly from the TikTok-served video stream (Method tags may be stripped if TikTok re-encoded the file).', 'FPS, codec, HDR, dan method dibaca langsung dari stream video yang disajikan TikTok (tag Method bisa hilang jika TikTok meng-encode ulang file).'],
+    ['FPS, codec, HDR, and method were not inspected directly from the media stream.', 'FPS, codec, HDR, dan method tidak diperiksa langsung dari stream video.'],
+    ['Bitrate is an average estimate (file size / duration), not read from the video stream.', 'Bitrate adalah perkiraan rata-rata (ukuran file / durasi), bukan dibaca dari stream video.'],
+    ['Upload date was derived from the video snowflake ID, not directly from page metadata.', 'Tanggal upload dihitung dari ID video, bukan diambil langsung dari metadata halaman.'],
+    ['Restriction status is inferred from page metadata flags (private, review, muted, warnings) and is not an official TikTok diagnosis.', 'Status pembatasan disimpulkan dari flag metadata halaman (privat, tinjauan, dibisukan, peringatan) dan bukan diagnosis resmi TikTok.'],
+    ['No patcher signature found in this file; Method was derived from encoder metadata.', 'Tidak ada tanda patcher di file ini; Method diambil dari metadata encoder.'],
+    ['Header duration is marked unknown; duration was computed from frame count.', 'Durasi di header tidak diketahui; durasi dihitung dari jumlah frame.'],
+    ['10-bit video without container color info (colr); HDR cannot be confirmed and is reported as False.', 'Video 10-bit tanpa info warna (colr); HDR tidak bisa dipastikan sehingga ditulis False.'],
+    ['HDR10+ could not be verified (first frame unreadable or not HEVC); shown as HDR10.', 'HDR10+ tidak bisa diverifikasi (frame pertama tidak terbaca atau bukan HEVC); ditampilkan sebagai HDR10.'],
+    ['Stream inspection skipped: no video stream URL from provider.', 'Pemeriksaan stream dilewati: penyedia data tidak memberi URL video.'],
+    ['No Method/encoder tag found in the TikTok-served stream. Tags read:', 'Tidak ada tag Method/encoder di stream dari TikTok. Tag yang terbaca:'],
+    ['Stream inspection failed:', 'Pemeriksaan stream gagal:']
+  ];
+
+  function translateNote(note) {
+    if (state.lang !== 'id') return note;
+    for (const [en, id] of NOTES_ID) {
+      if (note.startsWith(en)) return id + note.slice(en.length).replace('(none)', '(tidak ada)');
+    }
+    return note;
+  }
+
+  /* Nilai yang lebih lebar dari kolomnya berjalan dari kanan ke kiri */
+  function updateMarquees() {
+    document.querySelectorAll('.meta-ledger dd').forEach((dd) => {
+      const old = dd.querySelector(':scope > .marquee-track');
+      if (old) {
+        dd.replaceChildren(...old.firstElementChild.childNodes);
+        dd.classList.remove('is-marquee');
+      }
+      if (!dd.clientWidth || dd.scrollWidth <= dd.clientWidth + 1) return;
+      const item = document.createElement('span');
+      item.className = 'marquee-item';
+      item.append(...dd.childNodes);
+      const copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      const track = document.createElement('span');
+      track.className = 'marquee-track';
+      track.append(item, copy);
+      dd.append(track);
+      dd.classList.add('is-marquee');
+      track.style.animationDuration = `${Math.max(6, item.offsetWidth / 45)}s`;
+    });
+  }
+
   function renderResult() {
     const r = state.result;
     if (!r) {
@@ -522,13 +568,15 @@
     if (warnings.length) {
       for (const w of warnings) {
         const li = document.createElement('li');
-        li.textContent = w;
+        li.textContent = translateNote(w);
         els.warningsList.appendChild(li);
       }
       els.warningsBlock.hidden = false;
     } else {
       els.warningsBlock.hidden = true;
     }
+
+    updateMarquees();
   }
 
   function applyLanguage(lang) {
@@ -686,6 +734,16 @@
   els.urlInput.addEventListener('input', () => {
     els.clearBtn.hidden = !els.urlInput.value.trim() && !state.result && !state.error;
   });
+
+  let resizeTimer = null;
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateMarquees, 150);
+  });
+  if (document.fonts) document.fonts.ready.then(updateMarquees);
 
   applyLanguage(state.lang);
 })();
