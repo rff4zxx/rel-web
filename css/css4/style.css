@@ -117,10 +117,9 @@ button:disabled,
 /* Identity motif: crisp registration square matching studio print hardware */
 .brand-mark {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  background-color: var(--accent);
-  border-radius: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   flex-shrink: 0;
 }
 
@@ -1144,16 +1143,4 @@ button:disabled,
   .community-link {
     transition: none !important;
   }
-}
-
-/* Primary nav stays on one row; the arrow swaps between the two tab sets. */
-.site-nav { display: flex; flex-wrap: nowrap; align-items: center; }
-.site-nav .nav-link { display: flex; align-items: center; justify-content: center; min-height: 44px; white-space: nowrap; }
-.site-nav .nav-link[hidden] { display: none; }
-.nav-more { min-width: 44px; border: 0; background: transparent; font: inherit; cursor: pointer; }
-@media (max-width: 560px) {
-  .site-header, .header-controls { flex-wrap: wrap; row-gap: 8px; }
-  .header-controls { width: 100%; }
-  .site-nav { flex: 1 1 100%; }
-  .site-nav .nav-link:not(.nav-more) { flex: 1; }
 }
