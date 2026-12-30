@@ -1,7 +1,0 @@
-.tool-list { list-style: none; margin: 0; padding: 0; }
-.tool-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
-.tool-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.tool-fields { display: grid; gap: 12px; margin: 16px 0; }
-.tool-fields label { display: grid; gap: 4px; }
-.tool-fields input, .tool-fields select { min-height: 44px; width: 100%; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; }
-.preview-frame img { max-width: 100%; height: auto; }
