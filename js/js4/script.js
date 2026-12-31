@@ -270,7 +270,7 @@
     const clean = (name || 'video').trim();
     const dot = clean.lastIndexOf('.');
     const base = dot > 0 ? clean.slice(0, dot) : clean;
-    return (base || 'video') + '.mp4';
+    return (base || 'video') + '_enhanced.mp4';
   }
 
   function isSupportedVideoFile(file) {
