@@ -1144,3 +1144,13 @@ button:disabled,
     transition: none !important;
   }
 }
+
+/* Maintenance overlay (Enhancer). Hapus blok ini + .maint-overlay + atribut inert untuk mengaktifkan lagi. */
+.main-workspace { position: relative; }
+.main-workspace > [inert] { filter: blur(6px); user-select: none; }
+.maint-overlay { position: absolute; inset: 0; z-index: 5; display: flex; justify-content: center; align-items: flex-start; padding: 0 16px; }
+.maint-box { position: sticky; top: 38vh; margin-top: 96px; max-width: 420px; width: 100%; padding: 24px; text-align: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(18, 20, 23, 0.16); }
+.maint-title { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+.maint-text { margin: 0; color: var(--muted); }
+.maint-id, html[lang="id"] .maint-en { display: none; }
+html[lang="id"] .maint-id { display: inline; }
