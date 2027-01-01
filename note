@@ -1,0 +1,97 @@
+tree
+rel-web/
+│
+├── 404.html
+├── backupindex.html
+├── index.html
+├── vercel.json
+│
+├── api/
+│   └── analyze.mjs
+│
+├── assets/
+│   │
+│   ├── engine/
+│   │   ├── lib/
+│   │   │   ├── providers/
+│   │   │   │   ├── oembed.mjs
+│   │   │   │   ├── tiktok-page.mjs
+│   │   │   │   └── tikwm-shadowban.mjs
+│   │   │   │
+│   │   │   ├── analyzer.mjs
+│   │   │   ├── http.mjs
+│   │   │   ├── merge-probe.mjs
+│   │   │   ├── mp4-inspect.mjs
+│   │   │   └── tiktok-url.mjs
+│   │   │
+│   │   ├── meta.js
+│   │   ├── og-url.mjs
+│   │   ├── patcher.js
+│   │   └── worker.js
+│   │
+│   ├── img/
+│   │   ├── apple-touch-icon.png
+│   │   ├── apple.png
+│   │   ├── favicon-32.png
+│   │   ├── icon-192.png
+│   │   ├── macbook.png
+│   │   ├── macintosh.png
+│   │   ├── og-image.jpg
+│   │   └── profile.png
+│   │
+│   └── vid/
+│       └── lightshot.mp4
+│
+├── birthday/
+│   └── index.html
+│
+├── css/
+│   ├── css1/
+│   │   └── style.css
+│   │
+│   ├── css2/
+│   │   └── style.css
+│   │
+│   ├── css3/
+│   │   └── style.css
+│   │
+│   └── css4/
+│       ├── analytics.css
+│       └── style.css
+│
+├── idk/
+│   └── index.html
+│
+├── js/
+│   ├── js1/
+│   │   └── script.js
+│   │
+│   ├── js2/
+│   │   └── script.js
+│   │
+│   ├── js3/
+│   │   └── script.js
+│   │
+│   └── js4/
+│       ├── analytics.js
+│       └── script.js
+│
+├── lightshot/
+│   └── index.html
+│
+├── macos/
+│   └── index.html
+│
+└── tiktokenhancer/
+    ├── index.html
+    │
+    └── analytics/
+        └── index.html
+
+
+
+slot1 = macos
+slot2 = birthday
+slot3 = lightshot
+slot4 = web hida
+slot5 = null
