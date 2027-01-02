@@ -55,8 +55,11 @@ rel-web/
 │   ├── css3/
 │   │   └── style.css
 │   │
-│   └── css4/
-│       ├── analytics.css
+│   ├── css4/
+│   │   ├── analytics.css
+│   │   └── style.css
+│   │   
+│   └── css5/
 │       └── style.css
 │
 ├── idk/
@@ -72,10 +75,13 @@ rel-web/
 │   ├── js3/
 │   │   └── script.js
 │   │
-│   └── js4/
-│       ├── analytics.js
+│   ├── js4/
+│   │   ├── analytics.js
+│   │   └── script.js
+│   │
+│   └── js5/
 │       └── script.js
-│
+│ 
 ├── lightshot/
 │   └── index.html
 │
